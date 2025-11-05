@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadsync Leadership Quiz</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Tema "Leadsync Ascend" v5.1 */
+        :root {
+            --color-primary-blue: #007bff;   
+            --color-secondary-green: #28a745; 
+            --color-accent-gold: #ffc107;    
+            --color-accent-orange: #fd7e14;  
+            --color-light-bg: #f8f9fa;       
+            --color-card-bg: #ffffff;        
+            --color-text-dark: #343a40;      
+            --color-text-light: #6c757d;     
+            --color-border-light: #e9ecef;   
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--color-light-bg) 0%, #e9f0f9 100%);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 30px 40px;
+            background-color: var(--color-card-bg);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+            border: 1px solid var(--color-border-light);
+        }
+        .container:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            color: var(--color-primary-blue);
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 5px rgba(0, 123, 255, 0.2);
+        }
+        h1 span {
+            display: block;
+            font-size: 0.5em;
+            color: var(--color-text-light);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        p.instructions {
+            text-align: center;
+            font-size: 1.1em;
+            color: var(--color-text-light);
+            margin-bottom: 35px;
+        }
+
+        .name-input-group {
+            padding: 30px;
+            background: #e9f5ff;
+            border: 1px solid var(--color-primary-blue);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+        }
+        .name-input-group label {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3em;
+            color: var(--color-primary-blue);
+            display: block;
+            margin-bottom: 15px;
+        }
+        .name-input-group input[type="text"] {
+            width: 95%;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--color-border-light);
+            background-color: var(--color-card-bg);
+            color: var(--color-text-dark);
+            font-size: 1.1em;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .name-input-group input[type="text"]:focus {
+            outline: none;
+            border-color: var(--color-primary-blue);
+            box-shadow: 0 0 12px rgba(0, 123, 255, 0.3);
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 30px;
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border-light);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        .question:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--color-primary-blue);
+        }
+        .question p {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3em;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: var(--color-text-dark);
+        }
+
+        .option {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--color-border-light);
+            color: var(--color-text-dark);
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+        }
+        .option:hover {
+            background-color: #f0f8ff;
+            border-color: var(--color-primary-blue);
+            color: var(--color-primary-blue);
+            transform: translateX(5px);
+        }
+        .option input[type="radio"] {
+            margin-right: 15px;
+            accent-color: var(--color-primary-blue);
+            transform: scale(1.2);
+        }
+        .option input[type="radio"]:checked + span {
+            font-weight: 600;
+            color: var(--color-primary-blue);
+        }
+        
+        /* FIX 1: Teks miring (bukan asterisks) */
+        .option i {
+            font-style: italic;
+            color: #555;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        #submitBtn {
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 18px 45px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        #submitBtn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 12px 35px rgba(0, 123, 255, 0.4);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        #result {
+            margin-top: 40px;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            display: none;
+            background: linear-gradient(145deg, var(--color-card-bg), #f0f8ff);
+            border: 1px solid var(--color-primary-blue);
+            box-shadow: 0 15px 40px rgba(0, 123, 255, 0.2);
+        }
+        #result h2 {
+            margin-top: 0;
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+        #result h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2em;
+            font-weight: 800;
+            color: var(--color-primary-blue);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        #result p {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: var(--color-text-dark);
+        }
+        
+        #result p strong {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800; 
+            color: var(--color-accent-orange); 
+        }
+        
+        #result .answer-code {
+            font-size: 1em;
+            color: var(--color-text-light);
+            background-color: #eaf6ff; 
+            padding: 15px;
+            border-radius: 10px;
+            word-break: break-all;
+            margin-top: 30px;
+            border: 1px dashed var(--color-primary-blue);
+        }
+        #result .answer-code strong {
+            color: var(--color-primary-blue); 
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Leadsync Ascend <span>— The Leader's Journey Quiz</span></h1>
+        <p class="instructions">Temukan gaya kepemimpinanmu! Isi nama, lalu pilih satu jawaban yang paling "kamu banget" untuk setiap situasi.</p>
+
+        <form id="quizForm">
+            
+            <div class="name-input-group">
+                <label for="participantName">1. Siapa Namamu, Calon Pemimpin?</label>
+                <input type="text" id="participantName" name="participantName" placeholder="Contoh: Budi Setiawan">
+            </div>
+
+            <div class="question">
+                <p>2. Saat OSIS merencanakan proker, hal pertama yang kamu pikirkan adalah...</p>
+                <label class="option"><input type="radio" name="q1" value="A"><span> A. "Kita harus bikin gebrakan! Sesuatu yang <i>fresh</i>."</span></label>
+                <label class="option"><input type="radio" name="q1" value="B"><span> B. "Yang penting, proker tahun lalu yang sukses harus berjalan lagi."</span></label>
+                <label class="option"><input type="radio" name="q1" value="C"><span> C. "Aku harus pastikan semua anggota OSIS dapat proker yang mereka suka."</span></label>
+                <label class="option"><input type="radio" name="q1" value="D"><span> D. "Aku harus cek dulu anggaran OSIS dan kalender akademik sekolah."</span></label>
+                <label class="option"><input type="radio" name="q1" value="E"><span> E. "Ini kesempatan bagus buat anak kelas 10 belajar."</span></label>
+            </div>
+
+            <div class="question">
+                <p>3. H-1 Pensi, <i>sound system</i> mati total. Tindakan pertamamu?</p>
+                <label class="option"><input type="radio" name="q2" value="A"><span> A. Naik ke panggung, 'bakar' semangat penonton agar tetap terhibur.</span></label>
+                <label class="option"><input type="radio" name="q2" value="B"><span> B. Langsung lari ke ruang kontrol, "Tim teknisi, fokus di sini SEKARANG!"</span></label>
+                <label class="option"><input type="radio" name="q2" value="C"><span> C. Menenangkan panitia lain yang panik, "Tarik napas, tenang."</span></label>
+                <label class="option"><input type="radio" name="q2" value="D"><span> D. Mengecek <i>rundown</i> dan <i>Plan B</i>, "Oke, kita majukan akustik."</span></label>
+                <label class="option"><input type="radio" name="q2" value="E"><span> E. Memanggil Koordinator Acara, "Oke, ini masalahmu. Apa solusimu?"</span></label>
+            </div>
+
+            <div class="question">
+                <p>4. Tim kamu terlihat bosan dan jenuh dengan rapat OSIS.</p>
+                <label class="option"><input type="radio" name="q3" value="A"><span> A. Aku usul program baru yang radikal, "Gimana kalau rapat pindah ke kafe?"</span></label>
+                <label class="option"><input type="radio" name="q3" value="B"><span> B. Aku bakal bilang, "Ayo percepat, ambil keputusan, lalu bubar."</span></label>
+                <label class="option"><input type="radio" name="q3" value="C"><span> C. Aku usul tunda rapat dan ganti main <i>games</i> atau <i>gathering</i>.</span></label>
+                <label class="option"><input type="radio" name="q3" value="D"><span> D. Aku akan buat agenda rapat yang lebih terstruktur biar efisien.</span></label>
+                <label class="option"><input type="radio" name="q3" value="E"><span> E. Aku akan tanya satu-satu, "Kamu lagi pengen belajar apa?"</span></label>
+            </div>
+
+            <div class="question">
+                <p>5. Menurutmu, bagian paling penting dari sebuah proposal acara adalah...</p>
+                <label class="option"><input type="radio" name="q4" value="A"><span> A. Konsep kreatif dan tema acara. Itu yang bikin orang tertarik.</span></label>
+                <label class="option"><input type="radio" name="q4" value="B"><span> B. Target dan hasil akhir. Yang penting jelas mau <i>ngapain</i>.</span></label>
+                <label class="option"><input type="radio" name="q4" value="C"><span> C. Daftar nama panitia. Semua harus merasa dilibatkan.</span></label>
+                <label class="option"><input type="radio" name="q4" value="D"><span> D. Rincian anggaran dan <i>timeline</i>. Itu 'jantung'-nya!</span></label>
+                <label class="option"><input type="radio" name="q4" value="E"><span> E. Pembagian tugas yang bisa mengembangkan kemampuan panitia.</span></label>
+            </div>
+
+            <div class="question">
+                <p>6. Seorang anggota baru (kelas 10) terlihat bingung di rapat tapi malu bertanya.</p>
+                <label class="option"><input type="radio" name="q5" value="A"><span> A. Aku akan bilang di forum, "Ayo dong jangan malu! Keluarin aja suaramu!"</span></label>
+                <label class="option"><input type="radio" name="q5" value="B"><span> B. Aku akan kasih dia tugas yang jelas dan mudah, biar langsung 'kerja'.</span></label>
+                <label class="option"><input type="radio" name="q5" value="C"><span> C. Aku akan ajak dia ngobrol santai pas istirahat.</span></label>
+                <label class="option"><input type="radio" name="q5" value="D"><span> D. Aku akan kasih dia buku panduan atau catatan rapat sebelumnya.</span></label>
+                <label class="option"><input type="radio" name="q5" value="E"><span> E. Aku akan temui dia 1-on-1 setelah rapat, "Kamu bingung di mana?"</span></label>
+            </div>
+
+            <div class="question">
+                <p>7. Apa kekuatan terbesarmu sebagai seorang pemimpin?</p>
+                <label class="option"><input type="radio" name="q6" value="A"><span> A. Kemampuanku "membakar" semangat orang lain dengan ide-ide besar.</span></label>
+                <label class="option"><input type="radio" name="q6" value="B"><span> B. Kemampuanku mengambil keputusan cepat, bahkan di bawah tekanan.</span></label>
+                <label class="option"><input type="radio" name="q6" value="C"><span> C. Kemampuanku "mendamaikan" orang dan menjaga tim tetap utuh.</span></label>
+                <label class="option"><input type="radio" name="q6" value="D"><span> D. Ketelitianku dalam merencanakan sesuatu sampai ke detail terkecil.</span></label>
+                <label class="option"><input type="radio" name="q6" value="E"><span> E. Kesabaranku dalam mengajari dan membimbing anggota tim.</span></label>
+            </div>
+
+            <div class="question">
+                <p>8. Saat mendelegasikan tugas, hal yang paling penting bagimu adalah...</p>
+                <label class="option"><input type="radio" name="q7" value="A"><span> A. Memastikan mereka "paham" visi besar di balik tugas itu.</span></label>
+                <label class="option"><input type="radio" name="q7" value="B"><span> B. Memastikan mereka tahu <i>deadline</i> dan target yang harus dicapai.</span></label>
+                <label class="option"><input type="radio" name="q7" value="C"><span> C. Memastikan tugasnya terbagi adil dan tidak ada yang terbebani.</span></label>
+                <label class="option"><input type="radio" name="q7" value="D"><span> D. Memastikan mereka tahu persis langkah-langkah (SOP) pengerjaannya.</span></label>
+                <label class="option"><input type="radio" name="q7" value="E"><span> E. Memastikan tugas itu cocok untuk "mengembangkan" kemampuan mereka.</span></label>
+            </div>
+
+            <div class="question">
+                <p>9. Proposal acaramu ditolak oleh guru/sekolah. Apa yang kamu lakukan?</p>
+                <label class="option"><input type="radio" name="q8" value="A"><span> A. Mencari ide lain yang lebih "wah" dan lebih "gila" lagi.</span></label>
+                <label class="option"><input type="radio" name="q8" value="B"><span> B. Langsung menemui guru/Kepala Sekolah untuk negosiasi.</span></label>
+                <label class="option"><input type="radio" name="q8" value="C"><span> C. Mengumpulkan tim, "Kita gagal, guys. Nggak apa-apa, yuk kita curhat dulu."</span></label>
+                <label class="option"><input type="radio" name="q8" value="D"><span> D. Mempelajari proposalnya, mencari di mana letak kesalahan, lalu merevisinya.</span></label>
+                <label class="option"><input type="radio" name="q8" value="E"><span> E. Menjadikan ini momen belajar bagi tim, "Oke, apa yang bisa kita pelajari?"</span></label>
+            </div>
+
+            <div class="question">
+                <p>10. Bagaimana pandanganmu soal 'aturan' di organisasi?</p>
+                <label class="option"><input type="radio" name="q9" value="A"><span> A. Aturan kadang menghalangi inovasi. Kalau idenya bagus, bisa 'dinego'.</span></label>
+                <label class="option"><input type="radio" name="q9" value="B"><span> B. Aturan penting, tapi 'hasil akhir' yang cepat lebih penting.</span></label>
+                <label class="option"><input type="radio" name="q9" value="C"><span> C. Aturan harus dibuat dan disepakati 'bersama-sama' oleh semua anggota.</span></label>
+                <label class="option"><input type="radio" name="q9" value="D"><span> D. Aturan adalah 'kitab suci'. Harus diikuti agar semua tertib.</span></label>
+                <label class="option"><input type="radio" name="q9" value="E"><span> E. Aturan adalah panduan yang baik, terutama untuk anggota baru.</span></label>
+            </div>
+
+            <div class="question">
+                <p>11. Di akhir masa jabatanmu, apa yang akan membuatmu paling bangga?</p>
+                <label class="option"><input type="radio" name="q10" value="A"><span> A. Program-programku yang 'beda' dan diingat sebagai standar baru.</span></label>
+                <label class="option"><input type="radio" name="q10" value="B"><span> B. Semua program kerja 100% terlaksana dengan sukses.</span></label>
+                <label class="option"><input type="radio" name="q10" value="C"><span> C. Tim OSIS-ku adalah yang paling solid dan kompak.</span></label>
+                <label class="option"><input type="radio" name="q10" value="D"><span> D. Sistem administrasi dan keuangan OSIS jadi jauh lebih rapi.</span></label>
+                <label class="option"><input type="radio" name="q10" value="E"><span> E. Adik-adik kelas yang dulu aku bimbing, sekarang jadi pengurus inti.</span></label>
+            </div>
+
+            <div class="question">
+                <p>12. Gaya kamu saat memimpin rapat OSIS:</p>
+                <label class="option"><input type="radio" name="q11" value="A"><span> A. Paling banyak memberi ide-ide besar dan motivasi.</span></label>
+                <label class="option"><input type="radio" name="q11" value="B"><span> B. Paling vokal memastikan rapat efisien dan cepat mengambil keputusan.</span></label>
+                <label class="option"><input type="radio" name="q11" value="C"><span> C. Paling sering memastikan semua anggota dapat giliran bicara.</span></label>
+                <label class="option"><input type="radio" name="q11" value="D"><span> D. Paling sering mengingatkan soal <i>timeline</i>, anggaran, atau aturan.</span></label>
+                <label class="option"><input type="radio" name="q11" value="E"><span> E. Paling sering bertanya ke anggota lain untuk memancing potensi mereka.</span></label>
+            </div>
+
+            <div class="question">
+                <p>13. Ketika tim kamu gagal lomba dan semua anggota sedih.</p>
+                <label class="option"><input type="radio" name="q12" value="A"><span> A. Aku traktir mereka, "Ayo! Tahun depan kita balas! Kita buat gebrakan!"</span></label>
+                <label class="option"><input type="radio" name="q12" value="B"><span> B. Aku bilang, "Nggak usah drama. Evaluasi salahnya di mana, lupakan."</span></label>
+                <label class="option"><input type="radio" name="q12" value="C"><span> C. Aku bikin sesi curhat, "Yuk keluarin semua unek-unek kalian."</span></label>
+                <label class="option"><input type="radio" name="q12" value="D"><span> D. Aku bikin rapat evaluasi, "Coba kita bedah data performa kita tadi."</span></label>
+                <label class="option"><input type="radio" name="q12" value="E"><span> E. Aku ajak ngobrol satu-satu, "Apa yang bisa kamu pelajari dari ini?"</span></label>
+            </div>
+
+            <div class="question">
+                <p>14. Saat harus mengambil keputusan penting (misal, tema Pensi), kamu akan...</p>
+                <label class="option"><input type="radio" name="q13" value="A"><span> A. Mengusulkan tema yang paling inovatif, walau mungkin sulit.</span></label>
+                <label class="option"><input type="radio" name="q13" value="B"><span> B. Mengambil keputusan berdasarkan pengalaman tahun lalu yang pasti berhasil.</span></label>
+                <label class="option"><input type="radio" name="q13" value="C"><span> C. Melakukan <i>voting</i> terbuka. Suara terbanyak adalah yang kita pakai.</span></label>
+                <label class="option"><input type="radio" name="q13" value="D"><span> D. Menganalisis dulu untung-rugi dari setiap opsi tema secara detail.</span></label>
+                <label class="option"><input type="radio" name="q13" value="E"><span> E. Menyerahkan keputusan pada koordinator acara, biar dia belajar.</span></label>
+            </div>
+
+            <div class="question">
+                <p>15. Ada anggota yang melakukan kesalahan fatal dan bikin guru marah.</p>
+                <label class="option"><input type="radio" name="q14" value="A"><span> A. Aku akan membela dia di depan guru, "Maaf Bu, ini bagian dari proses kreatif."</span></label>
+                <label class="option"><input type="radio" name="q14" value="B"><span> B. Aku ambil alih tanggung jawab, "Itu salah saya, Bu. Biar saya perbaiki."</span></label>
+                <label class="option"><input type="radio" name="q14" value="C"><span> C. Aku akan menemani anggota itu minta maaf ke guru, "Kami salah, Bu."</span></label>
+                <label class="option"><input type="radio" name="q14" value="D"><span> D. Aku akan cari tahu dulu aturan apa yang dilanggar dan prosedurnya.</span></label>
+                <label class="option"><input type="radio" name="q14" value="E"><span> E. Aku akan ajak dia bicara 1-on-1, "Saya tahu kamu salah. Tapi yuk kita bahas."</span></label>
+            </div>
+
+            <div class="question">
+                <p>16. Menurutmu, acara OSIS yang sukses itu yang...</p>
+                <label class="option"><input type="radio" name="q15" value="A"><span> A. Konsepnya <i>out-of-the-box</i> dan jadi <i>trending topic</i> sekolah.</span></label>
+                <label class="option"><input type="radio" name="q15" value="B"><span> B. Selesai tepat waktu, sesuai target, dan eksekusinya sempurna.</span></label>
+                <label class="option"><input type="radio" name="q15" value="C"><span> C. Membuat seluruh panitia merasa kompak, <i>happy</i>, dan <i>bonding</i>-nya kuat.</span></label>
+                <label class="option"><input type="radio" name="q15" value="D"><span> D. Anggarannya tidak minus, LPJ-nya rapi, dan sesuai aturan.</span></label>
+                <label class="option"><input type="radio" name="q15" value="E"><span> E. Membuat semua panitia (terutama yang baru) jadi "naik kelas".</span></label>
+            </div>
+
+            <div class="question">
+                <p>17. Tiba-tiba, dana untuk acara besar dibekukan. Apa yang kamu katakan ke tim?</p>
+                <label class="option"><input type="radio" name="q16" value="A"><span> A. "Ini tantangan! Justru ini saatnya kita buktikan kreativitas kita!"</span></label>
+                <label class="option"><input type="radio" name="q16" value="B"><span> B. "Saya akan temui Kesiswaan dan negosiasi. Acara harus tetap jalan."</span></label>
+                <label class="option"><input type="radio" name="q16" value="C"><span> C. "Nggak apa-apa, guys. Yang penting kita tetap kompak. Kita bikin acara kecil."</span></label>
+                <label class="option"><input type="radio" name="q16" value="D"><span> D. "Oke, mari kita hitung ulang anggarannya. Kita potong semua yang tidak perlu."</span></label>
+                <label class="option"><input type="radio" name="q16" value="E"><span> E. "Ini pelajaran bagus. Mari kita pakai ini untuk belajar cari sponsor."</span></label>
+            </div>
+
+            <div class="question">
+                <p>18. Banyak anggota yang 'wacana' di rapat tapi tidak ada yang mau jadi panitia inti.</p>
+                <label class="option"><input type="radio" name="q17" value="A"><span> A. "Kenapa kalian nggak berani? Bayangkan dampak besar yang bisa kita buat!"</span></label>
+                <label class="option"><input type="radio" name="q17" value="B"><span> B. "Oke, saya tunjuk langsung. Kamu (A) jadi ketua, kamu (B) sekretaris."</span></label>
+                <label class="option"><input type="radio" name="q17" value="C"><span> C. "Mungkin kalian ada kekhawatiran? Coba ceritakan, kenapa kalian ragu?"</span></label>
+                <label class="option"><input type="radio" name="q17" value="D"><span> D. "Kalau begitu, kita buat saja struktur panitia yang lebih ramping."</span></label>
+                <label class="option"><input type="radio" name="q17" value="E"><span> E. "Saya tahu kalian bisa. Saya akan bantu bimbing kalian di awal."</span></label>
+            </div>
+
+            <div class="question">
+                <p>19. Dua seksi andalan (misal: Acara & Dana) tidak mau bekerja sama.</p>
+                <label class="option"><input type="radio" name="q18" value="A"><span> A. "Kalian berdua sama-sama penting untuk visi besar kita. Tolong kesampingkan ego."</span></label>
+                <label class="option"><input type="radio" name="q18" value="B"><span> B. "Saya nggak peduli siapa yang salah. Yang penting target tercapai. Selesaikan!"</span></label>
+                <label class="option"><input type="radio" name="q18" value="C"><span> C. "Kita adakan mediasi. Saya mau dengar masalahnya dari kedua belah pihak."</span></label>
+                <label class="option"><input type="radio" name="q18" value="D"><span> D. "Coba kita periksa lagi <i>jobdesc</i>-nya. Di mana letak tumpang tindihnya?"</span></label>
+                <label class="option"><input type="radio" name="q18" value="E"><span> E. "Mungkin ada miskomunikasi. Coba kalian berdua saya pasangkan di proyek kecil."</span></label>
+            </div>
+
+            <div class="question">
+                <p>20. Kamu diminta membuat acara 'dadakan' untuk minggu depan oleh guru.</p>
+                <label class="option"><input type="radio" name="q19" value="A"><span> A. "Oke, dadakan! Kita bikin yang simpel tapi temanya 'gila'!"</span></label>
+                <label class="option"><input type="radio" name="q19" value="B"><span> B. "Siap, Bu. Laksanakan. Tim, kita kerjakan!"</span></label>
+                <label class="option"><input type="radio" name="q19" value="C"><span> C. "Saya kumpulkan tim dulu, Bu. Kita <i>voting</i>, sanggup atau tidak."</span></label>
+                <label class="option"><input type="radio" name="q19" value="D"><span> D. "Minggu depan itu mustahil. Saya akan buatkan rencana realistis 3 minggu."</span></label>
+                <label class="option"><input type="radio" name="q19" value="E"><span> E. "Ini tantangan, tapi kesempatan belajar manajemen waktu yang bagus."</span></label>
+            </div>
+
+            <div class="question">
+                <p>21. Seorang anggota yang sangat berbakat tapi 'canggung' (introvert) tidak berani mengambil peran.</p>
+                <label class="option"><input type="radio" name="q20" value="A"><span> A. "Ayo, kamu pasti bisa! Saya yakin kamu bisa bawa perubahan besar!"</span></label>
+                <label class="option"><input type="radio" name="q20" value="B"><span> B. "Saya kasih kamu satu tugas penting. Selesaikan minggu ini."</span></label>
+                <label class="option"><input type="radio" name="q20" value="C"><span> C. "Kamu nggak harus di depan. Gimana kalau kamu bantu saya di tim inti?"</span></label>
+                <label class="option"><input type="radio" name="q20" value="D"><span> D. "Kamu jago di bidang X. Gimana kalau kamu buatkan dulu analisisnya?"</span></label>
+                <label class="option"><input type="radio" name="q20" value="E"><span> E. "Aku akan kasih kamu peran wakil dulu. Nanti aku bimbing di belakang layar."</span></label>
+            </div>
+
+
+            <div class="button-container">
+                <button type="button" id="submitBtn">Tampilkan Hasil Saya!</button>
+            </div>
+        </form>
+
+        <div id="result">
+            </div>
+    </div>
+
+    <script>
+        document.getElementById("submitBtn").addEventListener("click", function() {
+            
+            let scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+            let totalQuestions = 20;
+            let rawAnswers = [];
+
+            let participantName = document.getElementById("participantName").value;
+            if (participantName.trim() === "") {
+                alert("Harap isi nama Anda terlebih dahulu!");
+                document.getElementById("participantName").focus();
+                return;
+            }
+
+            // =================================================================
+            // FIX 3: KUNCI JAWABAN BARU (BENAR-BENAR ACAK)
+            // =================================================================
+            // Setiap Arketipe (A, B, C, D, E) muncul 4 kali.
+            // A=Inspirator, B=Eksekutor, C=Kolaborator, D=Perencana, E=Pembimbing
+            // =================================================================
+            const answerKeys = {
+                q1:  { 'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D', 'E': 'E' }, // A,B,C,D,E (Masing-masing 1)
+                q2:  { 'A': 'B', 'B': 'A', 'C': 'D', 'D': 'E', 'E': 'C' }, // A,B,C,D,E (Masing-masing 1) -> Total 2
+                q3:  { 'A': 'C', 'B': 'E', 'C': 'A', 'D': 'B', 'E': 'D' }, // A,B,C,D,E (Masing-masing 1) -> Total 3
+                q4:  { 'A': 'D', 'B': 'C', 'C': 'E', 'D': 'A', 'E': 'B' }, // A,B,C,D,E (Masing-masing 1) -> Total 4
+                q5:  { 'A': 'E', 'B': 'D', 'C': 'B', 'D': 'C', 'E': 'A' }, // Selesai. Setiap tipe sudah ada 4.
+                
+                // Mulai acak total dari sini
+                q6:  { 'A': 'B', 'B': 'E', 'C': 'D', 'D': 'A', 'E': 'C' },
+                q7:  { 'A': 'A', 'B': 'C', 'C': 'E', 'D': 'B', 'E': 'D' },
+                q8:  { 'A': 'D', 'B': 'A', 'C': 'C', 'D': 'E', 'E': 'B' },
+                q9:  { 'A': 'E', 'B': 'B', 'C': 'D', 'D': 'A', 'E': 'C' },
+                q10: { 'A': 'C', 'B': 'D', 'C': 'B', 'D': 'E', 'E': 'A' },
+                q11: { 'A': 'A', 'B': 'E', 'C': 'C', 'D': 'D', 'E': 'B' },
+                q12: { 'A': 'B', 'B': 'D', 'C': 'A', 'D': 'C', 'E': 'E' },
+                q13: { 'A': 'E', 'B': 'A', 'C': 'B', 'D': 'D', 'E': 'C' },
+                q14: { 'A': 'D', 'B': 'C', 'C': 'E', 'D': 'B', 'E': 'A' },
+                q15: { 'A': 'A', 'B': 'E', 'C': 'D', 'D': 'C', 'E': 'B' },
+                q16: { 'A': 'B', 'B': 'A', 'C': 'C', 'D': 'D', 'E': 'E' },
+                q17: { 'A': 'C', 'B': 'E', 'C': 'A', 'D': 'B', 'E': 'D' },
+                q18: { 'A': 'D', 'B': 'C', 'C': 'B', 'D': 'E', 'E': 'A' },
+                q19: { 'A': 'E', 'B': 'D', 'C': 'A', 'D': 'C', 'E': 'B' },
+                q20: { 'A': 'B', 'B': 'A', 'C': 'E', 'D': 'D', 'E': 'C' }
+            };
+
+            // Hitung skor & validasi
+            let questionNumberOffset = 1;
+            for (let i = 1; i <= totalQuestions; i++) {
+                let qName = "q" + i;
+                let selected = document.querySelector(`input[name="${qName}"]:checked`);
+                
+                if (selected) {
+                    rawAnswers.push(selected.value);
+                    let answerValue = selected.value;
+                    let scoreType = answerKeys[qName][answerValue];
+                    if (scoreType) {
+                        scores[scoreType]++;
+                    }
+                } else {
+                    // Jika ada pertanyaan yang belum dijawab
+                    alert(`Harap jawab pertanyaan nomor ${i + questionNumberOffset} terlebih dahulu!`);
+                    document.querySelector(`input[name="${qName}"]`).closest('.question').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return; // Hentikan proses
+                }
+            }
+
+            let answerString = rawAnswers.join('');
+
+            // Tentukan hasil
+            let maxScore = 0;
+            let resultType = "";
+            for (let type in scores) {
+                if (scores[type] > maxScore) {
+                    maxScore = scores[type];
+                    resultType = type;
+                }
+            }
+            
+            // Deskripsi Hasil (sama seperti V5.0)
+            const fullResultsData = {
+                A: {
+                    icon: "🌟", title: "SI INSPIRATOR!",
+                    desc: "Kamu adalah sumber semangat dan inovasi! Kamu jago melihat \"gambaran besar\" dan memotivasi orang lain dengan ide-ide brilianmu.",
+                    super: "<strong>Kekuatanmu:</strong> Karismatik, Kreatif, Visioner, Penuh Semangat.",
+                    warning: "<strong>Area Perbaikan:</strong> Terkadang ide terlalu tinggi, perlu perhatian lebih pada detail dan realisasi.",
+                    sync: "<strong>Leadsync Partners:</strong> Kamu akan hebat berkolaborasi dengan <strong>Si Perencana</strong> dan <strong>Si Eksekutor</strong>."
+                },
+                B: {
+                    icon: "🚀", title: "SI EKSEKUTOR!",
+                    desc: "Kamu adalah \"si paling gercep\" yang anti wacana. Bagimu, yang penting adalah HASIL. Kamu tegas, jago membagi tugas, dan bisa diandalkan saat situasi krisis.",
+                    super: "<strong>Kekuatanmu:</strong> Tegas, Cepat, Berorientasi Hasil, Jago Problem Solving.",
+                    warning: "<strong>Area Perbaikan:</strong> Bisa terlihat <i>bossy</i> dan kurang sabar. Perhatikan dinamika tim.",
+                    sync: "<strong>Leadsync Partners:</strong> Kamu butuh <strong>Si Kolaborator</strong> untuk menjaga harmoni tim agar tidak <i>burnout</i>."
+                },
+                C: {
+                    icon: "🤝", title: "SI KOLABORATOR!",
+                    desc: "Bagimu, \"Tim Solid = Acara Sukses\". Kamu adalah pendengar yang baik dan penjaga harmoni. Kamu hebat dalam menengahi konflik dan memastikan semua orang merasa \"diterima\" dan punya suara.",
+                    super: "<strong>Kekuatanmu:</strong> Empati, Diplomatis, Jago Bangun Tim, Pendengar yang Baik.",
+                    warning: "<strong>Area Perbaikan:</strong> Terkadang terlalu lama mencari kata sepakat, bisa menunda keputusan penting.",
+                    sync: "<strong>Leadsync Partners:</strong> Kamu butuh <strong>Si Eksekutor</strong> untuk membantumu mengambil keputusan dengan cepat dan tegas."
+                },
+                D: {
+                    icon: "📊", title: "SI PERENCANA!",
+                    desc: "Kamu adalah \"otak\" di balik layar. Tidak ada detail yang kamu lewatkan. Rencana, anggaran, <i>timeline</i>, dan <i>Plan B</i> selalu ada di tanganmu. Kamu memastikan semuanya berjalan sesuai jalur.",
+                    super: "<strong>Kekuatanmu:</strong> Teliti, Analitis, Rapi, Jago Bikin Rencana Detail.",
+                    warning: "<strong>Area Perbaikan:</strong> Terlalu kaku dengan rencana, bisa panik kalau ada perubahan dadakan yang butuh fleksibilitas.",
+                    sync: "<strong>Leadsync Partners:</strong> Kamu butuh <strong>Si Inspirator</strong> untuk memberimu ide-ide segar di luar kotak."
+                },
+                E: {
+                    icon: "🌱", title: "SI PEMBIMBING!",
+                    desc: "Kamu melihat OSIS sebagai \"kawah candradimuka\". Bagimu, sukses bukan cuma soal acara, tapi soal apakah setiap anggota timmu \"naik kelas\", tumbuh, dan berkembang potensinya.",
+                    super: "<strong>Kekuatanmu:</strong> Sabar, Jago Mengajari, Mementingkan Pertumbuhan Orang Lain, Mentor Alami.",
+                    warning: "<strong>Area Perbaikan:</strong> Kadang terlalu fokus mengembangkan orang sampai lupa target utama acaranya atau <i>deadline</i>.",
+                    sync: "<strong>Leadsync Partners:</strong> Kamu butuh <strong>Si Eksekutor</strong> untuk mengingatkanmu soal <i>deadline</i> dan fokus pada hasil."
+                }
+            };
+
+            // Tampilkan hasil
+            let resultContainer = document.getElementById("result");
+            let resultData = fullResultsData[resultType] || fullResultsData['A']; 
+            
+            resultContainer.innerHTML = `
+                <h2>${resultData.icon}</h2>
+                <h3>${participantName}, kamu adalah ${resultData.title}</h3> 
+                <p>${resultData.desc}</p>
+                <p>${resultData.super}</p>
+                <p>${resultData.warning}</p>
+                <p>${resultData.sync}</p>
+
+                <div class="answer-code">
+                    <strong>Tunjukkan kode ini ke Panitia:</strong><br>
+                    ${answerString}
+                </div>
+            `;
+            
+            resultContainer.style.display = "block";
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        });
+    </script>
+
+</body>
+</html>
